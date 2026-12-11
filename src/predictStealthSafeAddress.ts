@@ -8,6 +8,7 @@ import {
   createPublicClient,
   encodeFunctionData,
   encodePacked,
+  fallback,
   getContractAddress,
   hexToBigInt,
   http,
@@ -84,12 +85,19 @@ export async function predictStealthSafeAddressWithClient({
     }
   }
 
-  // Create a viem client to simulate the transaction
-  // Use a reliable public RPC endpoint if no transport is provided
-  const rpcUrl = transport || 'https://eth.llamarpc.com';
+  // Create a viem client to simulate the transaction.
+  // Use a fallback list of public RPC endpoints when no custom transport URL is provided so a
+  // single endpoint returning 403/429 (as eth.llamarpc.com started doing on CI runners) does not break calls.
+  const clientTransport = transport
+    ? http(transport)
+    : fallback([
+      http('https://ethereum-rpc.publicnode.com'),
+      http('https://eth.drpc.org'),
+      http('https://1rpc.io/eth'),
+    ]);
   const client = createPublicClient({
     chain: selectedChain,
-    transport: http(rpcUrl),
+    transport: clientTransport,
   });
 
   // Simulate the transaction
