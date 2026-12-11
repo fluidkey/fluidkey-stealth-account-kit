@@ -1,0 +1,12 @@
+# Code owners for fluidkey-stealth-account-kit.
+#
+# Why this file exists: the `main-protection` ruleset requires a code owner approval,
+# so only members of @fluidkey/release-approvers can approve a merge into `main`.
+# Approvals from anyone else (e.g. @fluidkey/developers) do not count there.
+#
+# The single `*` line covers every path, including this file, .projenrc.ts, and .github/workflows/,
+# so changing who can approve releases or how packages publish itself needs a release-approver's approval.
+#
+# The team must stay visible and keep explicit Write access on this repo:
+# if it loses either, GitHub silently ignores this line and no owner is enforced.
+* @fluidkey/release-approvers

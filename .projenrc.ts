@@ -33,6 +33,9 @@ const project = new typescript.TypeScriptProject({
   packageName: '@fluidkey/stealth-account-kit',
   releaseToNpm: true,
   npmTrustedPublishing: true, // Enable npm Trusted Publisher (OIDC)
+  // Bind publish jobs (release_npm / release_github) to the main-only `production` GitHub
+  // Environment so feature-branch workflow_dispatch runs cannot mint a matching npm OIDC claim.
+  releaseEnvironment: 'production',
   npmAccess: NpmAccess.PUBLIC,
   defaultReleaseBranch: 'main',
 
